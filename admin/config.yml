@@ -1,0 +1,102 @@
+# ─────────────────────────────────────────────────────────────
+# AZ STUDIO — Decap CMS Configuration
+# ─────────────────────────────────────────────────────────────
+# This file defines:
+#   • Which Git backend to use (Netlify Git Gateway)
+#   • Where uploaded images are saved
+#   • What form fields appear in the admin panel
+# ─────────────────────────────────────────────────────────────
+
+backend:
+  name: git-gateway
+  branch: main          # ← Change to "master" if your GitHub repo uses that branch name
+
+# Where uploaded images are physically saved in your repository
+media_folder: "images/portfolio"
+
+# The path that gets written into projects.json for each image
+# Must match the path used in your main.js / index.html
+public_folder: "images/portfolio"
+
+# ─────────────────────────────────────────────────────────────
+# COLLECTIONS — defines what content you can manage
+# ─────────────────────────────────────────────────────────────
+collections:
+
+  - name: "portfolio"           # Internal identifier (used in URLs)
+    label: "Portfolio"          # Label shown in the CMS sidebar
+    label_singular: "Project"   # Label for a single item
+    description: >
+      Manage your portfolio projects here. Click a project to edit it,
+      or click "New Project" to add one. Changes go live within ~30 seconds.
+
+    # ── THIS IS A "FILES" COLLECTION ─────────────────────────
+    # It edits one specific file: projects.json
+    # The list widget lets you add/remove/reorder projects inside it.
+    files:
+
+      - name: "projects"
+        label: "Portfolio Projects"
+        file: "projects.json"   # ← points directly at your CMS file
+
+        # The root key in projects.json is "projects"
+        fields:
+          - label: "Projects"
+            name: "projects"
+            widget: "list"
+            label_singular: "Project"
+            summary: "{{fields.gate}} — {{fields.title}} ({{fields.year}})"
+            minimize_collapsed: true
+
+            fields:
+              - label: "Gate Code"
+                name: "gate"
+                widget: "string"
+                hint: >
+                  Airport gate code shown on the card. Format: G·01, G·02, G·03 …
+                  Use the middle dot character · (copy it from here).
+                pattern:
+                  - "^G·\\d{2}$"
+                  - "Must be in format G·01 (G, middle dot, two digits)"
+
+              - label: "Project Title"
+                name: "title"
+                widget: "string"
+                hint: "Shown in uppercase on the portfolio card. Example: BRAND IDENTITY"
+
+              - label: "Category"
+                name: "category"
+                widget: "string"
+                hint: "Short label. Example: Branding  /  Print · AI  /  3D · Photo"
+
+              - label: "Year"
+                name: "year"
+                widget: "string"
+                default: "2025"
+                hint: "The year this project was completed."
+
+              - label: "Short Description"
+                name: "description"
+                widget: "text"
+                hint: >
+                  1–2 sentences shown in the project popup modal.
+                  Keep it concise and professional.
+
+              - label: "Project Image"
+                name: "image"
+                widget: "image"
+                hint: >
+                  Upload your project image here. Recommended: 1200×900px JPG or PNG.
+                  The file will be saved to images/portfolio/ automatically.
+                media_folder: "/images/portfolio"
+                public_folder: "images/portfolio"
+                choose_url: false
+
+              - label: "External Link (optional)"
+                name: "link"
+                widget: "string"
+                required: false
+                default: "#"
+                hint: >
+                  Link to Behance, a PDF, or leave as # if there is no external page.
+                  Example: https://www.behance.net/gallery/12345/My-Project

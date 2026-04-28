@@ -1,0 +1,48 @@
+# ─────────────────────────────────────────────────────────────
+# AZ STUDIO — Netlify Configuration
+# netlify.toml
+# ─────────────────────────────────────────────────────────────
+# This file tells Netlify:
+#   • Where the site files are (the root folder)
+#   • That there is no build command (pure static site)
+#   • To handle the /admin route correctly
+# ─────────────────────────────────────────────────────────────
+
+[build]
+  # No build command — this is a static site
+  command   = ""
+  # The root of the site (all files are in the root)
+  publish   = "."
+
+# ── HEADERS ──────────────────────────────────────────────────
+# Security headers + allow Netlify Identity to work
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+
+# ── REDIRECTS ────────────────────────────────────────────────
+# Ensure /admin loads the admin panel (handles trailing slash)
+[[redirects]]
+  from   = "/admin"
+  to     = "/admin/index.html"
+  status = 200
+
+# Handle Netlify Identity confirmation links
+# (when you click "Accept invite" in your email, this redirects correctly)
+[[redirects]]
+  from   = "/#confirmation_token=*"
+  to     = "/admin/#confirmation_token=:splat"
+  status = 301
+
+[[redirects]]
+  from   = "/#recovery_token=*"
+  to     = "/admin/#recovery_token=:splat"
+  status = 301
+
+[[redirects]]
+  from   = "/#invite_token=*"
+  to     = "/admin/#invite_token=:splat"
+  status = 301

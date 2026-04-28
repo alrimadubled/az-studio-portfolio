@@ -1,0 +1,40 @@
+{
+  "projects": [
+    {
+      "gate": "G·01",
+      "title": "BRAND IDENTITY",
+      "category": "Branding",
+      "description": "Complete visual identity system for a regional energy company. Logo, color system, typography, and brand guidelines.",
+      "image": "images/portfolio/project1.jpg",
+      "year": "2024",
+      "link": "#"
+    },
+    {
+      "gate": "G·02",
+      "title": "BATIFIL CAMPAIGN",
+      "category": "Print · AI",
+      "description": "Large format advertising campaign for BATIFIL electrical cable brand. Poster series and point-of-sale materials.",
+      "image": "images/portfolio/project2.jpg",
+      "year": "2024",
+      "link": "#"
+    },
+    {
+      "gate": "G·03",
+      "title": "PRODUCT VISUALS",
+      "category": "3D · Photo",
+      "description": "Photorealistic 3D product visualization and AI-assisted compositing for marketing campaigns.",
+      "image": "images/portfolio/project3.jpg",
+      "year": "2023",
+      "link": "#"
+    },
+    {
+      "gate": "G·04",
+      "title": "SOCIAL MEDIA",
+      "category": "Digital",
+      "description": "Cohesive social media design system and content strategy. Instagram grid, story templates, and campaign assets.",
+      "image": "images/portfolio/project4.jpg",
+      "year": "2023",
+      "link": "#"
+    }
+  ]
+}

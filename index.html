@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✏️ EDIT: Page title shown on browser tab -->
+  <title>AZ Studio — Graphic Designer · Oran, Algeria</title>
+
+  <!-- SEO -->
+  <!-- ✏️ EDIT: Update description with your own words -->
+  <meta name="description" content="Aziz — Graphic Designer based in Oran, Algeria. Specializing in branding, print, and AI-assisted visuals. Freelance since 2019.">
+  <meta name="keywords" content="graphic designer, Oran, Algeria, branding, print design, AI visuals, freelance">
+  <meta name="author" content="Aziz">
+
+  <!-- Open Graph (for sharing on social media) -->
+  <meta property="og:title" content="AZ Studio — Graphic Designer">
+  <meta property="og:description" content="Branding · Print · AI Visuals. Freelance since 2019. Based in Oran, Algeria.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Netlify Identity Widget — required for /admin login to work -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PAGE LOADER                                             -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="loader">
+    <span class="loader-text">AZ · STUDIO — LOADING</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- NAVIGATION                                             -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+
+    <!-- ✏️ EDIT: Change "AZ · STUDIO" to your own brand name -->
+    <a class="nav-logo" href="#hero">AZ · STUDIO</a>
+
+    <!-- Desktop links -->
+    <div class="nav-links" role="menubar">
+      <a class="nav-link active" data-section="departures" role="menuitem">↗ WORK</a>
+      <a class="nav-link"        data-section="about"      role="menuitem">→ ABOUT</a>
+      <a class="nav-link"        data-section="services"   role="menuitem">→ SERVICES</a>
+      <a class="nav-link"        data-section="contact"    role="menuitem">→ CONTACT</a>
+      <div class="nav-indicator"></div>
+    </div>
+
+    <!-- Mobile burger -->
+    <button id="nav-burger" class="nav-burger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile dropdown -->
+  <div id="nav-mobile" class="nav-mobile" role="menu">
+    <a class="nav-link" data-section="departures" role="menuitem">↗ WORK</a>
+    <a class="nav-link" data-section="about"      role="menuitem">→ ABOUT</a>
+    <a class="nav-link" data-section="services"   role="menuitem">→ SERVICES</a>
+    <a class="nav-link" data-section="contact"    role="menuitem">→ CONTACT</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- HERO — TERMINAL 01                                     -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="hero" aria-label="Hero — Terminal 01">
+
+    <!-- LEFT COLUMN -->
+    <div class="hero-left">
+
+      <!-- Terminal tag -->
+      <div class="hero-tag">✈ TERMINAL 01 — GRAPHIC DESIGNER</div>
+
+      <!-- ✏️ EDIT: Replace AZIZ with your first name (or full name) -->
+      <!-- The split-flap animation reads from data-text -->
+      <h1 class="hero-name" id="flap-name" data-text="AZIZ">AZIZ</h1>
+
+      <!-- ✏️ EDIT: Your specialties -->
+      <p class="hero-sub">BRANDING · PRINT · AI VISUALS</p>
+
+      <!-- Data panel -->
+      <div class="hero-data" role="list">
+
+        <div class="hero-data-row" role="listitem">
+          <span class="hero-data-key">ORIGIN</span>
+          <!-- ✏️ EDIT: Your city / country -->
+          <span class="hero-data-dots"></span>
+          <span class="hero-data-val">ORAN, ALGERIA</span>
+        </div>
+
+        <div class="hero-data-row" role="listitem">
+          <span class="hero-data-key">SINCE</span>
+          <!-- ✏️ EDIT: Year you started -->
+          <span class="hero-data-dots"></span>
+          <span class="hero-data-val">2019</span>
+        </div>
+
+        <div class="hero-data-row" role="listitem">
+          <span class="hero-data-key">CLIENTS</span>
+          <!-- ✏️ EDIT: Your main clients -->
+          <span class="hero-data-dots"></span>
+          <span class="hero-data-val">GISB ELECTRIC · BATIFIL</span>
+        </div>
+
+        <div class="hero-data-row" role="listitem">
+          <span class="hero-data-key">STATUS</span>
+          <span class="hero-data-dots"></span>
+          <span class="hero-data-val">
+            <span class="status-dot" aria-hidden="true"></span>
+            AVAILABLE FOR HIRE
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN — Departure Board -->
+    <div class="hero-right" aria-label="Project departure board">
+      <div class="board-header">
+        <span class="live-dot" aria-hidden="true"></span>
+        DEPARTURES · PORTFOLIO
+      </div>
+      <!-- Board rows are injected dynamically from projects.json by main.js -->
+      <div class="board-list" id="board-list"></div>
+      <div class="board-footer">
+        TERMINAL 01 · GATE STATUS: LIVE
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- TICKER BAR                                             -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <!-- ✏️ EDIT: Add or remove tools from the scrolling text -->
+      <span class="ticker-text">
+        ✈ PHOTOSHOP · ILLUSTRATOR · CINEMA 4D · AFTER EFFECTS · AI GENERATION · FREELANCE SINCE 2019 · OPEN FOR PROJECTS · ORAN, ALGERIA ·&nbsp;
+      </span>
+      <!-- Duplicate for seamless loop -->
+      <span class="ticker-text" aria-hidden="true">
+        ✈ PHOTOSHOP · ILLUSTRATOR · CINEMA 4D · AFTER EFFECTS · AI GENERATION · FREELANCE SINCE 2019 · OPEN FOR PROJECTS · ORAN, ALGERIA ·&nbsp;
+      </span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- DEPARTURES — PORTFOLIO GRID                            -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="departures" aria-label="Portfolio — Departures">
+
+    <div class="section-label reveal">— DEPARTURES</div>
+
+    <!-- Cards are injected here by main.js from projects.json -->
+    <div class="portfolio-grid" id="portfolio-grid"></div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- BOARDING PASS — ABOUT                                  -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="about" aria-label="About — Boarding Pass">
+
+    <div class="section-label reveal">— BOARDING PASS</div>
+
+    <div class="boarding-pass reveal" role="region" aria-label="About me boarding pass">
+
+      <!-- LEFT SIDE -->
+      <div class="pass-left">
+
+        <p class="pass-label">PASSENGER</p>
+        <!-- ✏️ EDIT: Replace with your full name -->
+        <p class="pass-name">AZIZ<br>[SURNAME]</p>
+
+        <p class="pass-label">FROM</p>
+        <!-- ✏️ EDIT: Your city and country code -->
+        <p class="pass-value">ORAN, ALGERIA (DZ)</p>
+
+        <p class="pass-label">ROUTE</p>
+        <p class="pass-route">
+          GRAPHIC DESIGN
+          <span class="pass-route-arrow">→</span>
+          BRAND STRATEGY
+        </p>
+
+      </div>
+
+      <!-- DASHED DIVIDER -->
+      <div class="pass-divider" aria-hidden="true"></div>
+
+      <!-- RIGHT SIDE -->
+      <div class="pass-right">
+
+        <p class="pass-label">GATE</p>
+        <p class="pass-gate-big">B·19</p>
+
+        <p class="pass-label">CLASS</p>
+        <div class="pass-class-val">
+          <p class="pass-value" style="margin-bottom:0">FREELANCE</p>
+          <p class="pass-value" style="font-size:.75rem;color:var(--secondary)">AVAILABLE REMOTE</p>
+        </div>
+
+        <!-- Decorative barcode -->
+        <div class="barcode" id="barcode" aria-hidden="true"></div>
+
+      </div>
+    </div>
+
+    <!-- ✏️ EDIT: Write your own bio paragraph here -->
+    <p class="about-bio reveal">
+      Graphic designer based in Oran, Algeria — passionate about bold visual communication and brand strategy.
+      Holder of a Master's degree in Marketing, currently leading visual projects at GISB Electric,
+      including the BATIFIL electrical cable brand. Freelance since 2019, I work with clients across
+      Algeria on identity systems, large-format print, and AI-assisted product visuals.
+      Open to remote collaborations worldwide.
+    </p>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- WAYFINDING SIGNS — SERVICES                            -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="services" aria-label="Services — Wayfinding">
+
+    <div class="section-label reveal">— SERVICES</div>
+
+    <div class="services-grid">
+
+      <!-- ✏️ EDIT: Modify service names and items as needed -->
+      <div class="service-panel reveal" role="article">
+        <span class="service-arrow" aria-hidden="true">↗</span>
+        <h3 class="service-name">BRANDING</h3>
+        <ul class="service-items" aria-label="Branding services">
+          <li class="service-item">Identity</li>
+          <li class="service-item">Logo Design</li>
+          <li class="service-item">Visual System</li>
+          <li class="service-item">Brand Guidelines</li>
+        </ul>
+      </div>
+
+      <div class="service-panel reveal" role="article">
+        <span class="service-arrow" aria-hidden="true">→</span>
+        <h3 class="service-name">PRINT &<br>LARGE FORMAT</h3>
+        <ul class="service-items" aria-label="Print services">
+          <li class="service-item">Poster Design</li>
+          <li class="service-item">Packaging</li>
+          <li class="service-item">Signage</li>
+          <li class="service-item">Catalog</li>
+        </ul>
+      </div>
+
+      <div class="service-panel reveal" role="article">
+        <span class="service-arrow" aria-hidden="true">↗</span>
+        <h3 class="service-name">AI VISUALS &<br>MARKETING</h3>
+        <ul class="service-items" aria-label="AI and marketing services">
+          <li class="service-item">Compositing</li>
+          <li class="service-item">Product Shots</li>
+          <li class="service-item">Campaigns</li>
+          <li class="service-item">Social Media</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- FINAL GATE — CONTACT                                   -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="contact" aria-label="Contact — Final Gate">
+
+    <div class="contact-header reveal">
+      <div>
+        <p class="contact-gate-label">FINAL GATE</p>
+        <p class="contact-gate-num">B·19</p>
+      </div>
+      <div class="contact-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        BOARDING NOW
+      </div>
+    </div>
+
+    <div class="contact-panel reveal">
+
+      <!-- ✏️ EDIT: Replace with your real email address -->
+      <p class="contact-email" title="Click to copy email" role="button" tabindex="0"
+         aria-label="Email address — click to copy">
+        hello@azizstudio.com
+      </p>
+
+      <div class="contact-btns">
+        <!-- ✏️ EDIT: Replace # with your actual Fiverr profile URL -->
+        <a href="#" class="btn-yellow" id="fiverr-btn"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Visit Fiverr profile">
+          → FIVERR PROFILE
+        </a>
+
+        <!-- ✏️ EDIT: Replace with your email for the mailto link -->
+        <a href="mailto:hello@azizstudio.com" class="btn-yellow"
+           id="start-project-btn" aria-label="Start a project">
+          → START A PROJECT
+        </a>
+
+        <!-- ✏️ EDIT: Replace with your Behance/Instagram link if you have one -->
+        <a href="#" class="btn-outline" id="portfolio-link-btn"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="View full portfolio">
+          BEHANCE PROFILE
+        </a>
+      </div>
+
+      <p class="contact-location">
+        <!-- ✏️ EDIT: Your location -->
+        ORAN, ALGERIA · OPEN TO REMOTE WORLDWIDE
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- FOOTER                                                 -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <!-- ✏️ EDIT: Update year and name -->
+    <span>© 2024–2025 <span class="footer-logo">AZ STUDIO</span> · ORAN, ALGERIA</span>
+    <span>ALL RIGHTS RESERVED</span>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PROJECT MODAL                                          -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Project detail">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      <div class="modal-img">
+        <img src="" alt="" id="modal-img">
+      </div>
+      <div class="modal-body">
+        <p class="modal-gate"></p>
+        <h2 class="modal-title"></h2>
+        <p class="modal-cat"></p>
+        <p class="modal-desc"></p>
+        <a href="#" class="btn-yellow" id="modal-view-btn"
+           target="_blank" rel="noopener noreferrer">
+          → VIEW PROJECT
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline project data — mirrors projects.json for local file:// preview -->
+  <!-- ✏️ EDIT: Keep this in sync with projects.json when you add new projects -->
+  <script>
+    window.PROJECTS_DATA = {
+      "projects": [
+        {
+          "gate": "G·01",
+          "title": "BRAND IDENTITY",
+          "category": "Branding",
+          "description": "Complete visual identity system for a regional energy company. Logo, color system, typography, and brand guidelines.",
+          "image": "images/portfolio/project1.jpg",
+          "year": "2024",
+          "link": "#"
+        },
+        {
+          "gate": "G·02",
+          "title": "BATIFIL CAMPAIGN",
+          "category": "Print · AI",
+          "description": "Large format advertising campaign for BATIFIL electrical cable brand. Poster series and point-of-sale materials.",
+          "image": "images/portfolio/project2.jpg",
+          "year": "2024",
+          "link": "#"
+        },
+        {
+          "gate": "G·03",
+          "title": "PRODUCT VISUALS",
+          "category": "3D · Photo",
+          "description": "Photorealistic 3D product visualization and AI-assisted compositing for marketing campaigns.",
+          "image": "images/portfolio/project3.jpg",
+          "year": "2023",
+          "link": "#"
+        },
+        {
+          "gate": "G·04",
+          "title": "SOCIAL MEDIA",
+          "category": "Digital",
+          "description": "Cohesive social media design system and content strategy. Instagram grid, story templates, and campaign assets.",
+          "image": "images/portfolio/project4.jpg",
+          "year": "2023",
+          "link": "#"
+        }
+      ]
+    };
+  </script>
+
+  <!-- Netlify Identity: after login, redirect to /admin dashboard -->
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on('init', function(user) {
+        if (!user) {
+          window.netlifyIdentity.on('login', function() {
+            document.location.href = '/admin/';
+          });
+        }
+      });
+    }
+  </script>
+
+  <script src="main.js"></script>
+</body>
+</html>

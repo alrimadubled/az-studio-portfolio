@@ -1,0 +1,194 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  AZ STUDIO — COMPLETE SETUP GUIDE
+  From zero to a live site with a working /admin panel
+  Read this once, follow the steps in order.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Everything in this guide is done in your web browser.
+No terminal. No coding. No technical knowledge needed.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 1 — PUT YOUR SITE ON GITHUB (free, ~5 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GitHub is a free service that stores your website files.
+The admin CMS system uses GitHub to save your changes.
+
+STEP 1.1 — Create a GitHub account
+  • Go to:  https://github.com
+  • Click "Sign up"
+  • Use your email and choose a username (e.g. azizstudio)
+  • Verify your email address
+
+STEP 1.2 — Create a new repository (a folder on GitHub)
+  • Once logged in, click the green "New" button (top left)
+  • Repository name:  az-studio-portfolio
+  • Leave it set to "Public"
+  • Do NOT check "Add README"
+  • Click "Create repository"
+
+STEP 1.3 — Upload your site files
+  • On the next page, click "uploading an existing file"
+    (the link is in the middle of the page)
+  • Drag and drop the entire CONTENTS of the
+    "az-studio-portfolio" folder into the upload area
+    
+    ┌─ Upload these items ─────────────────────────────────┐
+    │  index.html                                          │
+    │  style.css                                           │
+    │  main.js                                             │
+    │  projects.json                                       │
+    │  netlify.toml                                        │
+    │  README.txt                                          │
+    │  admin/          ← the whole admin folder            │
+    │  images/         ← the whole images folder           │
+    └──────────────────────────────────────────────────────┘
+    
+  • Wait for all files to upload (green checkmarks appear)
+  • Scroll down and click "Commit changes"
+  • Your files are now on GitHub ✓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 2 — CONNECT TO NETLIFY (free, ~3 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Netlify hosts your website for free and publishes it live.
+
+STEP 2.1 — Create a Netlify account
+  • Go to:  https://netlify.com
+  • Click "Sign up" → choose "Sign up with GitHub"
+  • Authorize Netlify to access your GitHub account
+
+STEP 2.2 — Deploy your site
+  • In Netlify dashboard, click "Add new site"
+  • Choose "Import an existing project"
+  • Click "Deploy with GitHub"
+  • Select your repository:  az-studio-portfolio
+  • On the next screen:
+    - Build command:   leave EMPTY
+    - Publish directory:  leave as  .  (just a dot)
+  • Click "Deploy site"
+  • Wait ~30 seconds for the green "Published" message
+  • Click the link Netlify gives you (e.g. cool-name-123.netlify.app)
+  • Your portfolio is LIVE on the internet ✓
+
+STEP 2.3 — Optional: change your site name
+  • In Netlify dashboard → Site configuration → General
+  • Click "Change site name"
+  • Type:  aziz-studio  (or anything you like)
+  • Your URL becomes:  aziz-studio.netlify.app
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 3 — ENABLE THE ADMIN PANEL (free, ~3 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 3.1 — Enable Netlify Identity
+  • In Netlify dashboard, click your site name
+  • In the top menu: click "Integrations"
+  • Find "Netlify Identity" → click "Enable"
+    (or go to: Site configuration → Identity → Enable Identity)
+  • Under "Registration preferences":
+    → Select "Invite only"   ← IMPORTANT! This prevents
+                                strangers from accessing your admin.
+  • Click "Save"
+
+STEP 3.2 — Enable Git Gateway
+  • Still in the Identity settings
+  • Scroll down to "Services"
+  • Find "Git Gateway" → click "Enable Git Gateway"
+  • A popup asks you to authorize GitHub → click "Authorize"
+  • Git Gateway is now active ✓
+  
+  This is what allows the CMS to save changes to your
+  GitHub repository when you click "Save" in the admin panel.
+
+STEP 3.3 — Invite yourself as admin
+  • Go to:  Integrations → Netlify Identity → Invite users
+  • Enter YOUR email address
+  • Click "Send"
+  • Check your email inbox for a message from Netlify
+  • Open the email → click "Accept the invite"
+  • A browser window opens asking you to set a password
+  • Choose a strong password and save it somewhere safe
+  • You are now registered as admin ✓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 4 — LOG IN AND ADD YOUR FIRST PROJECT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 4.1 — Open the admin panel
+  • Go to:  yoursite.netlify.app/admin
+  • A login form appears (Netlify Identity widget)
+  • Enter your email and the password you just set
+  • Click "Log in"
+  • The Decap CMS dashboard loads ✓
+
+STEP 4.2 — Edit or add a project
+  • In the left sidebar, click "Portfolio"
+  • Click "Portfolio Projects"
+  • You see a list of all your current projects
+  • Click "New Project" to add one, or click any project to edit
+  • Fill in the form:
+    - Gate Code:    G·05
+    - Title:        MY NEW PROJECT
+    - Category:     Branding
+    - Year:         2025
+    - Description:  Short text about the project
+    - Image:        Click "Choose an image" → upload your file
+    - Link:         (optional) Behance or PDF URL
+
+STEP 4.3 — Save and publish
+  • Click the "Save" button (top right of the editor)
+  • The CMS commits your changes to GitHub automatically
+  • Netlify detects the commit and republishes (~30 seconds)
+  • Visit your live site → your new project appears ✓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problem: "Failed to load config.yml" error in admin panel
+→ Make sure the admin/ folder was uploaded to GitHub
+  correctly, and that config.yml is inside it.
+
+Problem: Login button does nothing
+→ Make sure you enabled Netlify Identity (Step 3.1)
+  and invited yourself (Step 3.3).
+
+Problem: "Error saving: Git Gateway" error
+→ Make sure Git Gateway is enabled (Step 3.2).
+  Try disabling and re-enabling it in Netlify dashboard.
+
+Problem: Projects don't show on the live site after saving
+→ Check if Netlify is rebuilding: in your dashboard,
+  click "Deploys" tab. A new deploy should appear.
+  If not, click "Trigger deploy" → "Deploy site".
+
+Problem: "Not authorized" error
+→ Make sure you accepted the invite email and set a
+  password BEFORE trying to log in.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT HAPPENS EVERY TIME YOU ADD A PROJECT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. You go to yoursite.com/admin and log in
+  2. Fill the form → upload image → click Save
+  3. CMS automatically updates projects.json on GitHub
+  4. CMS automatically uploads your image to images/portfolio/
+  5. Netlify detects the GitHub change
+  6. Netlify re-publishes your site (~30 seconds)
+  7. Your portfolio shows the new project
+
+No JSON. No FTP. No code. Just a form.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ADMIN PANEL URL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  https://YOUR-SITE-NAME.netlify.app/admin
+
+Bookmark this page for quick access.
+Only you (invited users) can log in.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
